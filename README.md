@@ -7,6 +7,30 @@ Lightweight native **Windows 11 volume mixer** written in **Rust** (`Win32` + `D
 - **0 global mouse hooks** (`WH_MOUSE_LL` is not used — zero cursor overhead even on 8 kHz mice)
 - **Native Windows 11 styling** matching your system Dark/Light theme, accent color, rounded DWM corners, and transparency setting
 
+## Install
+
+### Quick Install (PowerShell, no admin required)
+
+```powershell
+irm https://raw.githubusercontent.com/hinnde171/WinMixer/main/install.ps1 | iex
+```
+
+This downloads the latest `WinMixer.exe` into `%LocalAppData%\Programs\WinMixer`, creates a Start Menu shortcut, registers an uninstaller in **Windows Settings → Apps → Installed apps**, enables autostart, and launches WinMixer.
+
+To skip autostart or launch, pass flags when running locally: `.\install.ps1 -NoAutostart -NoLaunch`.
+
+### Portable (Single `.exe`)
+
+Download `WinMixer.exe` (~322 KB) from the [latest release](https://github.com/hinnde171/WinMixer/releases/latest) and run it directly — no installation or runtime required.
+
+### Uninstall
+
+Remove **WinMixer** from **Windows Settings → Apps → Installed apps**, or run:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\Programs\WinMixer\uninstall.ps1"
+```
+
 ## Features
 
 - **1-click tray flyout** anchored cleanly above the Windows 11 taskbar
